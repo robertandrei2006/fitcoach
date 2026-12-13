@@ -1,0 +1,455 @@
+@import "tailwindcss";
+
+/* Dark mode is switched with the class "dark" on <html> (see the script in app/layout.js) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   "Warm minimal" design tokens (docs/design/DESIGN.md).
+   Light values live in @theme (so Tailwind creates bg-surface, text-muted,
+   border-border ...); the dark theme redefines the SAME variables under
+   :root.dark further down. Components use these tokens only, never hex.
+   Every text / background pair used in the app has a contrast >= 4.5:1,
+   except `faint` (placeholders and timestamps only).
+   ===================================================================== */
+@theme {
+  /* surfaces */
+  --color-bg: #f8f1e4;              /* page background */
+  --color-bg-header: #fbf6ec;       /* laptop top bar, input fill on cards */
+  --color-surface: #fffcf7;         /* cards, bottom nav, inputs on the page */
+  --color-surface-sunk: #f3ebdd;    /* steppers, secondary chips, icon buttons */
+  --color-track: #efe5d4;           /* progress tracks, segmented-control background */
+  --color-border: #eadfcb;          /* card and nav borders */
+  --color-divider: #f0e6d6;         /* lines between rows inside a card */
+  --color-border-strong: #d9cbb4;   /* outline buttons, chip outlines */
+
+  /* text */
+  --color-text: #2e2418;
+  --color-text-body: #4a3b28;       /* long text, inactive top-nav links */
+  --color-muted: #75603f;           /* labels, secondary text, inactive icons */
+  --color-faint: #7f6a4a;           /* placeholders, timestamps (5.05:1 on surface, 4.6:1 on bg) */
+
+  /* strong dark: active nav pill, active filter chips, dark buttons, chart goal line */
+  --color-cocoa: #504027;
+  --color-on-cocoa: #fbeed2;
+  --color-on-cocoa-muted: #d9c6ae;
+
+  /* hero cards ("TODAY · 18:00", "2 CHECK-INS TO REVIEW") */
+  --color-hero: #504027;
+  --color-hero-kicker: #fcceab;
+  --color-on-hero: #fbeed2;
+  --color-on-hero-muted: #d9c6ae;
+  --color-peach: #fcceab;           /* accents and CTA inside hero cards */
+
+  /* primary action */
+  --color-mauve: #8a5f5b;           /* primary buttons, progress ring, focus */
+  --color-on-mauve: #ffffff;
+  --color-mauve-dark: #6e4a47;      /* text on mauve-soft */
+  --color-mauve-soft: #f3e4df;      /* "New / to review" chips */
+  --color-link: #6e4a47;
+
+  /* status */
+  --color-sage: #5c5933;            /* success, toggles on, positive deltas */
+  --color-sage-soft: #ecebd9;
+  --color-on-sage: #ffffff;         /* check mark on a done set */
+  --color-alert: #b5533f;           /* unread dot and badge */
+  --color-on-alert: #ffffff;
+  --color-alert-dark: #9c3f2d;      /* text on alert-soft */
+  --color-alert-soft: #f5ddd5;
+
+  /* macros, always in this order */
+  --color-protein: #6f8fa8;
+  --color-carbs: #c99a3e;
+  --color-fat: #b86f6a;
+
+  /* controls and charts */
+  --color-toggle-off: #e0d3bd;
+  --color-chart-bar: #e6d6bf;
+  --color-segment: #fffcf7;         /* selected item of a segmented control (= surface) */
+
+  /* avatar tiles: 4 soft pairs (background / text) */
+  --color-avatar-1: #ebd3cc;
+  --color-on-avatar-1: #6e4a47;
+  --color-avatar-2: #e3e2cc;
+  --color-on-avatar-2: #5c5933;
+  --color-avatar-3: #f0e1c7;
+  --color-on-avatar-3: #75603f;
+  --color-avatar-4: #dfe6ec;
+  --color-on-avatar-4: #4a6579;     /* DESIGN.md had #4f6b80 = 4.45:1, darkened to pass */
+
+  /* --- Legacy names still used by pages not restyled yet. They point at the
+     tokens above, so they follow the theme automatically. Remove them once
+     every page uses the new names. --- */
+  --color-page: var(--color-bg);
+  --color-slate-50: var(--color-bg-header);
+  --color-slate-100: var(--color-surface-sunk);
+  --color-slate-200: var(--color-border);
+  --color-slate-300: var(--color-border-strong);
+  --color-slate-400: var(--color-faint);
+  --color-slate-500: var(--color-muted);
+  --color-slate-600: var(--color-muted);
+  --color-slate-700: var(--color-text-body);
+  --color-slate-800: var(--color-text-body);
+  --color-slate-900: var(--color-text);
+  --color-brand-50: var(--color-mauve-soft);
+  --color-brand-100: var(--color-mauve-soft);
+  --color-brand-500: var(--color-mauve);
+  --color-brand-600: var(--color-mauve);
+  --color-brand-700: var(--color-link);
+  --color-sage-50: var(--color-sage-soft);
+  --color-sage-100: var(--color-sage-soft);
+  --color-sage-500: var(--color-sage);
+  --color-sage-600: var(--color-sage);
+  --color-sage-700: var(--color-sage);
+  --color-red-50: var(--color-alert-soft);
+  --color-red-200: var(--color-alert-soft);
+  --color-red-500: var(--color-alert);
+  --color-red-600: var(--color-alert-dark);
+  --color-red-700: var(--color-alert-dark);
+  --color-red-800: var(--color-alert-dark);
+
+  /* legacy status scales (peach, honey, dusty blue, plum); dark values below */
+  --color-peach-50: #fff1e4;
+  --color-peach-100: #fde2cb;
+  --color-peach-300: #fcceab;
+  --color-peach-500: #f0a774;
+  --color-peach-600: #d9824f;
+  --color-peach-700: #9e5426;
+  --color-amber-50: #fcefd3;
+  --color-amber-200: #eed9a6;
+  --color-amber-400: #e0b45a;
+  --color-amber-500: #d29a3a;
+  --color-amber-600: #9c6516;
+  --color-amber-700: #86560f;
+  --color-amber-800: #6b440c;
+  --color-amber-900: #553509;
+  --color-sky-50: #e8eff0;
+  --color-sky-200: #c5d6da;
+  --color-sky-500: #6f96a1;
+  --color-sky-700: #3d6470;
+  --color-sky-800: #335760;
+  --color-sky-900: #264249;
+  --color-violet-50: #f2e5ee;
+  --color-violet-700: #6e3f63;
+  --color-rose-400: #c98b86;
+
+  /* depth */
+  --shadow-card: 0 1px 2px rgba(46, 36, 24, 0.04), 0 12px 32px rgba(46, 36, 24, 0.06);
+  --shadow-float: 0 8px 24px rgba(46, 36, 24, 0.08);
+  --shadow-pick: 0 2px 8px rgba(46, 36, 24, 0.08); /* selected segment */
+
+  /* fonts: next/font sets --font-manrope / --font-fraunces on <html> (app/layout.js) */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+/* ---------------------------------------------------------------------
+   Motion tokens. Every transition and animation uses these (CSS here, and JS through lib/motion.js),
+   never hard-coded values. Rules:
+   - ease-out for things entering, leaving (exits are shorter than entrances) or responding to a press,
+     ease-in-out for something moving from A to B on screen; never ease-in (its slow start delays the
+     moment the user is watching);
+   - animate transform / opacity only (the SVG rings and the chart reveal are the documented exceptions);
+   - prefers-reduced-motion: no movement, only short opacity fades (rules below, and lib/motion.js).
+   `static`: the variables are always emitted, because lib/motion.js reads them at run time.
+   --------------------------------------------------------------------- */
+@theme static {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* strong ease-out: entrances, press feedback */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* on-screen movement: pills, thumbs, knobs */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);    /* iOS-like sheet curve: the rest timer sheet */
+  /* the plain `transition` utility uses the tokens too */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+}
+:root {
+  --duration-fast: 160ms;   /* colors, small state changes, exits */
+  --duration-base: 220ms;   /* pills and thumbs sliding, list items entering */
+  --duration-slow: 300ms;   /* modals and sheets entering, bars and rings changing value */
+}
+
+/* ---------------------------------------------------------------------
+   Dark theme: same token names, values from DESIGN.md ("Dark theme").
+   --------------------------------------------------------------------- */
+:root.dark {
+  color-scheme: dark; /* native date pickers, scrollbars, checkboxes */
+  --color-bg: #1b1611;
+  --color-bg-header: #211b15;
+  --color-surface: #2a221a;
+  --color-surface-sunk: #342a20;
+  --color-track: #3a2f24;
+  --color-border: #3d3226;
+  --color-divider: #342b21;
+  --color-border-strong: #54462f;
+
+  --color-text: #f3e7d3;
+  --color-text-body: #ddcfb8;
+  --color-muted: #b8a486;
+  --color-faint: #94826a;
+
+  --color-cocoa: #f1dcc0;
+  --color-on-cocoa: #2a2016;
+  --color-on-cocoa-muted: #5e4b35;
+
+  --color-hero: #3b2d1f;
+  --color-hero-kicker: #fcceab;
+  --color-on-hero: #fbeed2;
+  --color-on-hero-muted: #d9c6ae;
+  --color-peach: #fcceab;
+
+  --color-mauve: #c99590;
+  --color-on-mauve: #1b1611;
+  --color-mauve-dark: #e3b1aa;
+  --color-mauve-soft: #40302b;
+  --color-link: #e3b1aa;
+
+  --color-sage: #aaa66e;
+  --color-sage-soft: #2f2e1d;
+  --color-on-sage: #1b1611;
+  --color-alert: #e5826b;
+  --color-on-alert: #1b1611;
+  --color-alert-dark: #f0a08c;
+  --color-alert-soft: #3f2620;
+
+  --color-protein: #8fb0c9;
+  --color-carbs: #ddb25c;
+  --color-fat: #d08a84;
+
+  --color-toggle-off: #54462f;
+  --color-chart-bar: #4a3c2c;
+  --color-segment: #4d3f2d;
+
+  --color-avatar-1: #45302d;
+  --color-on-avatar-1: #f0c9c2;
+  --color-avatar-2: #34331f;
+  --color-on-avatar-2: #d6d29f;
+  --color-avatar-3: #3d3020;
+  --color-on-avatar-3: #e6cfa6;
+  --color-avatar-4: #24323c;
+  --color-on-avatar-4: #b9d0e2;
+
+  --color-peach-50: #2f2117;
+  --color-peach-100: #3f2b1c;
+  --color-peach-600: #e89a68;
+  --color-peach-700: #f5be93;
+  --color-amber-50: #2e2412;
+  --color-amber-200: #5c4718;
+  --color-amber-600: #f0c06a;
+  --color-amber-700: #f2cb7c;
+  --color-amber-800: #f7dca0;
+  --color-amber-900: #fbebc6;
+  --color-sky-50: #132428;
+  --color-sky-200: #1f4048;
+  --color-sky-700: #9cc3ce;
+  --color-sky-800: #bcd8df;
+  --color-sky-900: #ddeef2;
+  --color-violet-50: #2a1c27;
+  --color-violet-700: #d9b3d0;
+
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-pick: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  accent-color: var(--color-mauve); /* checkboxes, radio buttons */
+  touch-action: manipulation; /* no double-tap zoom, so quick taps are not delayed */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Less motion for people who asked for it in their system settings: every CSS transition and animation
+   is instant (end state right away), except short opacity fades that explain a change (modals below; JS
+   ones through play()'s `reduced` option in lib/motion.js). Checked by npm run check:motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  /* gentler, not zero: a modal and its backdrop still fade in */
+  dialog[open]:is(.modal-sheet, .modal-pop), dialog[open]:is(.modal-sheet, .modal-pop)::backdrop {
+    animation: fc-fade-in var(--duration-fast) var(--ease-out) !important;
+  }
+}
+
+/* Theme change (ThemeToggle.js): no transitions for that frame, so every color switches together
+   instead of some elements fading and others jumping */
+[data-theme-switching], [data-theme-switching] *, [data-theme-switching] *::before, [data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Sliding pill (components/pill.js): the overlay copy is only shown while the pill moves, and the base
+   active item drops its own pill meanwhile. Unlayered, so it wins over the utility classes. */
+.pill-overlay { visibility: hidden; pointer-events: none; }
+[data-pill-moving] > .pill-overlay { visibility: visible; }
+/* the base items switch their colors at once: the moving pill is the only animation, no fading ghost */
+[data-pill-moving] > [data-pill-base] [data-pill-item] { transition-property: scale; }
+/* a label that only the active tab shows (bottom nav) is revealed by the pill, not shown ahead of it */
+[data-pill-moving] > [data-pill-base] [data-pill-active] .pill-label { opacity: 0; }
+[data-pill-moving] > [data-pill-base] [data-pill-active] {
+  background-color: transparent;
+  color: var(--color-muted);
+  box-shadow: none;
+}
+/* the shadow of the selected segment, drawn around the clipped shape (a box-shadow would be clipped) */
+.pill-overlay-shadow { filter: drop-shadow(var(--shadow-pick)); }
+
+/* Modals (components/Modal.js) entering: the sheet slides up with the iOS sheet curve, the others rise
+   16 px and fade in; the backdrop fades. Leaving is played by Modal.js on a copy. */
+dialog.modal-sheet[open] { animation: fc-sheet-in var(--duration-slow) var(--ease-drawer); }
+dialog.modal-pop[open] { animation: fc-pop-in var(--duration-slow) var(--ease-out); }
+dialog[open]:is(.modal-sheet, .modal-pop)::backdrop { animation: fc-fade-in var(--duration-slow) var(--ease-out); }
+
+/* Progress bars (charts.js barStyle): the fill moves with transform when its value changes */
+.bar-track { overflow: hidden; border-radius: 9999px; }
+.bar-fill { width: 100%; border-radius: 9999px; transition: transform var(--duration-slow) var(--ease-out); }
+
+/* Calorie ring (charts.js Ring): a new value moves the arc */
+.ring-progress { transition: stroke-dashoffset var(--duration-slow) var(--ease-out), opacity var(--duration-fast) var(--ease-out); }
+/* Line chart: the line is revealed from the left once, when the chart appears */
+.chart-reveal { animation: fc-reveal-x var(--duration-slow) var(--ease-in-out) both; }
+
+/* One-off entrances on mount (e.g. the personal record banner and its trophy) */
+.enter-up { animation: fc-enter-up var(--duration-slow) var(--ease-out) both; }
+.enter-pop { animation: fc-pop-icon var(--duration-slow) var(--ease-out) 80ms both; }
+@keyframes fc-pop-icon {
+  from { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  to { transform: none; }
+}
+
+/* Entrances used by components (on mount). from-only keyframes animate to the element's own styles. */
+@keyframes fc-fade-in { from { opacity: 0; } }
+@keyframes fc-enter-up { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes fc-sheet-in { from { transform: translateY(100%); } }
+@keyframes fc-pop-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes fc-reveal-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@layer base {
+  /* Keyboard focus: one clear mauve ring for every interactive element */
+  :where(a, button, summary, select, [tabindex], [role="switch"], input[type="checkbox"], input[type="radio"]):focus-visible {
+    outline: 2px solid var(--color-mauve);
+    outline-offset: 2px;
+  }
+  ::placeholder { color: var(--color-faint); opacity: 1; }
+
+  /* Space for fixed bottom bars: --fc-bottom-bar is set by components/BottomBar.js to the height of the
+     bar on screen (its safe-area padding included) + a gap. scroll-padding keeps a focused field above it. */
+  html { scroll-padding-bottom: var(--fc-bottom-bar, 0px); }
+  body { padding-bottom: var(--fc-bottom-bar, 0px); }
+
+  /* Titles in Fraunces 500, everything else Manrope */
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Base button, defined as a utility so other classes can @apply it.
+   min-h-11 = 44 px touch target. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] px-[18px] text-sm font-bold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50;
+  &:active:not(:disabled) { scale: 0.97; }
+}
+
+/* Press feedback: a small scale-down while the finger / mouse is down (100-160 ms, ease-out), so a tap
+   is answered at once, not on release. The element needs a transition that includes scale (`transition`).
+   Big surfaces (cards) scale less, or the movement reads as a jump. */
+@utility press {
+  &:active:not(:disabled) { scale: 0.97; }
+}
+@utility press-card {
+  &:active { scale: 0.985; }
+}
+
+/* Reusable component classes (used everywhere instead of repeating long class lists).
+   The React components in components/ui.js and components/controls.js use them too. */
+@layer components {
+  .card { @apply rounded-[22px] bg-surface p-5; }
+  .card-main { @apply shadow-card; }                       /* only the main card of a screen */
+  .hero { @apply rounded-3xl bg-hero p-5 text-on-hero; }
+  .kicker { @apply text-xs font-semibold tracking-[1.5px] text-muted uppercase; }
+  .hero .kicker { @apply text-hero-kicker; }
+
+  .btn-primary { @apply btn bg-mauve text-on-mauve hover:brightness-110; }
+  .btn-dark { @apply btn bg-cocoa text-on-cocoa hover:brightness-110; }
+  .btn-secondary { @apply btn border-[1.5px] border-border-strong bg-surface text-text hover:bg-bg-header; }
+  .btn-dashed { @apply btn border-[1.5px] border-dashed border-border-strong bg-transparent text-text hover:bg-surface; }
+  .btn-danger { @apply btn border-[1.5px] border-alert-soft bg-surface text-alert-dark hover:bg-alert-soft; }
+  .btn-sm { @apply px-3 text-[13px]; }
+  .btn-lg { @apply min-h-[52px] rounded-2xl px-6 text-[15px]; }
+  /* round 44x44 icon button (needs an aria-label) */
+  .icon-btn { @apply press inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-sunk text-muted transition hover:text-text; }
+  /* Cards that are links or buttons get the card press */
+  :is(a, button).card { @apply press-card transition; }
+
+  /* 16px font on inputs stops iPhones from zooming in on focus */
+  /* Date / time fields: iOS Safari gives them their own min width and centers the value, so they overflow
+     their card. Plain appearance, may shrink, full width (a w-* utility still overrides it), value on the left. */
+  .input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    width: 100%;
+    display: block;
+    text-align: left;
+  }
+  .input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+  .input { @apply min-h-11 w-full rounded-xl border-[1.5px] border-border bg-bg-header px-3.5 py-2.5 text-base text-text outline-none transition focus:border-mauve focus:ring-2 focus:ring-mauve/25 sm:text-sm; }
+  .label { @apply mb-1.5 block text-[13px] font-bold text-text; }
+  .hint { @apply mt-1.5 text-xs text-muted; }
+
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap; }
+  /* Chip: the element is the 44x44 touch area (transparent); ::before draws the 34 px pill centered in it,
+     as in the mockups. Hover / active / focus style the pill, not the box. */
+  .chip { @apply press transition relative isolate inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-3 text-[13px] font-semibold whitespace-nowrap text-text; }
+  .chip::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 34px;
+    transform: translateY(-50%);
+    z-index: -1;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-border-strong);
+    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  /* only with a real pointer: on touch the fake hover would stay on the tapped chip */
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover::before { background-color: var(--color-surface); }
+  }
+  .chip[aria-pressed="true"], .chip-active { @apply font-bold text-on-cocoa; }
+  .chip[aria-pressed="true"]::before, .chip-active::before { background-color: var(--color-cocoa); border-color: var(--color-cocoa); }
+  .chip:focus-visible { outline: none; }
+  .chip:focus-visible::before { outline: 2px solid var(--color-mauve); outline-offset: 2px; }
+
+  /* Native checkbox drawn as a 46x28 switch (on = sage). Works in plain <form>s (FormData.has). */
+  /* The knob slides with transform (not `left`), ease-in-out: it moves from A to B on screen */
+  .switch { @apply relative h-7 w-[46px] shrink-0 cursor-pointer appearance-none rounded-full bg-toggle-off transition-colors checked:bg-sage; }
+  .switch::before {
+    content: ""; @apply absolute top-[3px] left-[3px] size-[22px] rounded-full bg-surface shadow-pick;
+    transition: translate var(--duration-base) var(--ease-in-out);
+  }
+  .switch:checked::before { translate: 18px 0; }
+  /* Dropdown made with <details>: the panel opens under the summary */
+  .menu > summary { list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+
+  .link { @apply font-semibold text-link underline-offset-2 hover:underline; }
+  /* "Skip to content": hidden until a keyboard user tabs to it (first element on the page) */
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-link focus:shadow-float; }
+  .table { @apply w-full text-left text-sm tabular-nums; }
+  .table th { @apply border-b border-border px-3 py-2.5 text-[11px] font-bold tracking-[1px] text-muted uppercase; }
+  .table td { @apply border-b border-divider px-3 py-3 align-middle; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  /* warm gradient still used by the client Today page until stage 2 */
+  .hero-gradient { background: radial-gradient(120% 140% at 0% 0%, var(--color-peach-100) 0%, transparent 55%),
+                               radial-gradient(120% 140% at 100% 100%, var(--color-mauve-soft) 0%, transparent 60%),
+                               var(--color-surface); }
+}

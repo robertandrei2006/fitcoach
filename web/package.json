@@ -1,0 +1,38 @@
+{
+  "name": "fitcoach-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node --env-file=.env.local scripts/db-setup.mjs",
+    "dev": "next dev -H 0.0.0.0",
+    "build": "next build",
+    "prestart": "node --env-file=.env.local scripts/db-setup.mjs",
+    "start": "next start -H 0.0.0.0",
+    "lint": "eslint",
+    "db:reset": "node --env-file=.env.local scripts/db-setup.mjs --reset",
+    "perf:bulk": "node --env-file=.env.local scripts/perf.mjs bulk",
+    "perf:explain": "node --env-file=.env.local scripts/perf.mjs explain",
+    "perf:cleanup": "node --env-file=.env.local scripts/perf.mjs cleanup",
+    "shots": "node scripts/shots.mjs",
+    "check:modals": "node scripts/modal-check.mjs",
+    "check:rest-timer": "node scripts/rest-timer-check.mjs",
+    "check:motion": "node scripts/motion-check.mjs",
+    "shots:motion": "node scripts/motion-videos.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "exceljs": "4.4.0",
+    "next": "16.4.6",
+    "pdf-lib": "1.17.1",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright": "1.65.1",
+    "tailwindcss": "4.3.5"
+  }
+}

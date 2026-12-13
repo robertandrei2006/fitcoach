@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+*.log
+# user uploads (photos) are not committed; fixtures/ is
+uploads/*
+!uploads/.gitkeep
+next-env.d.ts
+# Playwright screenshots (npm run shots)
+shots/

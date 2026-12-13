@@ -1,0 +1,10 @@
+{
+  "name": "FitCoach",
+  "short_name": "FitCoach",
+  "description": "Fitness coaching: workouts, calories, progress and trainers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f1e4",
+  "theme_color": "#8a5f5b",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
